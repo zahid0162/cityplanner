@@ -62,6 +62,76 @@ export const CATALOG: CatalogItem[] = [
     accentColor: '#0284c7',
     shortNote: 'Timber-glass studio & solar array',
   },
+  {
+    id: 'bld_hospital',
+    name: 'General Hospital',
+    category: 'buildings',
+    footprint: 2,
+    population: 180,
+    greeneryScore: 3,
+    accentColor: '#dc2626',
+    shortNote: 'ER bay, medical tower & helipad',
+  },
+  {
+    id: 'bld_school',
+    name: 'Public School',
+    category: 'buildings',
+    footprint: 2,
+    population: 110,
+    greeneryScore: 6,
+    accentColor: '#b45309',
+    shortNote: 'Brick campus & basketball court',
+  },
+  {
+    id: 'bld_firestation',
+    name: 'Fire Station',
+    category: 'buildings',
+    footprint: 1,
+    population: 22,
+    greeneryScore: 1,
+    accentColor: '#dc2626',
+    shortNote: 'Twin apparatus bays & hose tower',
+  },
+  {
+    id: 'bld_police',
+    name: 'Police Precinct',
+    category: 'buildings',
+    footprint: 1,
+    population: 28,
+    greeneryScore: 1,
+    accentColor: '#1d4ed8',
+    shortNote: 'Civic headquarters & patrol bay',
+  },
+  {
+    id: 'bld_library',
+    name: 'Public Library',
+    category: 'buildings',
+    footprint: 2,
+    population: 75,
+    greeneryScore: 7,
+    accentColor: '#9b6b43',
+    shortNote: 'Cantilevered reading hall & green roof',
+  },
+  {
+    id: 'bld_hotel',
+    name: 'Boutique Hotel',
+    category: 'buildings',
+    footprint: 1,
+    population: 85,
+    greeneryScore: 2,
+    accentColor: '#d4a853',
+    shortNote: 'Art-deco tower & brass marquee',
+  },
+  {
+    id: 'bld_market',
+    name: 'Market Hall',
+    category: 'buildings',
+    footprint: 2,
+    population: 65,
+    greeneryScore: 4,
+    accentColor: '#c25e49',
+    shortNote: 'Glass pavilion & outdoor stalls',
+  },
 
   // Roads
   {
@@ -431,12 +501,101 @@ function buildGardenTown(): PlacedItem[] {
   return list;
 }
 
+function buildCivicCampus(): PlacedItem[] {
+  const list: PlacedItem[] = [];
+  let i = 1;
+  const add = (typeId: string, gx: number, gz: number, rotation: 0 | 1 | 2 | 3 = 0) => {
+    if (canPlaceAt(list, typeId, gx, gz)) {
+      list.push({ uid: `civic_${i++}`, typeId, gx, gz, rotation });
+    }
+  };
+
+  // Cross-avenue + ring roads
+  for (let x = 4; x <= 15; x++) {
+    add('road_street', x, 4);
+    add('road_avenue', x, 9);
+    add('road_street', x, 15);
+  }
+  for (let z = 5; z <= 14; z++) {
+    if (z === 9) continue;
+    add('road_street', 4, z);
+    add('road_street', 10, z);
+    add('road_street', 15, z);
+  }
+
+  // NW: Hospital + Fire & Police emergency hub (x = 5..9, z = 5..8)
+  add('bld_hospital', 5, 5, 0);
+  add('bld_firestation', 7, 5, 0);
+  add('bld_police', 8, 5, 0);
+  add('inf_metro', 9, 5, 0);
+  add('road_plaza', 7, 6, 0);
+  add('road_plaza', 8, 6, 0);
+  add('nat_cherry', 9, 6, 0);
+  add('bld_hotel', 5, 7, 0);
+  add('bld_cafe', 6, 7, 0);
+  add('bld_apartment', 7, 7, 0);
+  add('nat_oak', 9, 7, 0);
+  add('bld_townhouse', 5, 8, 0);
+  add('bld_townhouse', 6, 8, 0);
+  add('bld_townhouse', 8, 8, 0);
+
+  // NE: Public School + Fountain Park (x = 11..14, z = 5..8)
+  add('bld_school', 11, 5, 0);
+  add('nat_park', 13, 5, 0);
+  add('road_plaza', 11, 7, 0);
+  add('road_plaza', 12, 7, 0);
+  add('bld_cafe', 13, 7, 0);
+  add('nat_oak', 14, 7, 0);
+  add('bld_townhouse', 11, 8, 0);
+  add('bld_townhouse', 12, 8, 0);
+  add('nat_cherry', 14, 8, 0);
+
+  // SW: Public Library + Market Hall + Pond (x = 5..9, z = 10..14)
+  add('bld_library', 5, 10, 0);
+  add('bld_market', 7, 10, 0);
+  add('nat_cherry', 9, 10, 0);
+  add('nat_pond', 5, 12, 0);
+  add('bld_apartment', 7, 12, 0);
+  add('bld_hotel', 8, 12, 0);
+  add('bld_office', 7, 13, 0);
+  add('nat_oak', 9, 13, 0);
+  add('nat_oak', 5, 14, 0);
+  add('nat_cherry', 6, 14, 0);
+
+  // SE: Civic Hall & Neighborhood (x = 11..14, z = 10..14)
+  add('bld_civic', 11, 10, 0);
+  add('inf_clocktower', 13, 10, 0);
+  add('bld_cafe', 14, 10, 3);
+  add('bld_apartment', 11, 12, 0);
+  add('bld_apartment', 12, 12, 0);
+  add('nat_oak', 13, 12, 0);
+  add('bld_townhouse', 11, 13, 2);
+  add('bld_townhouse', 12, 13, 2);
+  add('bld_tech', 13, 13, 0);
+
+  // Perimeter trees & turbines
+  add('inf_turbine', 2, 3, 0);
+  add('inf_turbine', 17, 3, 0);
+  add('nat_pine', 2, 7, 0);
+  add('nat_pine', 2, 12, 0);
+  add('nat_oak', 17, 8, 0);
+  add('nat_cherry', 17, 12, 0);
+
+  return list;
+}
+
 export const CITY_PRESETS: CityPreset[] = [
   {
     id: 'starter_district',
     name: 'Midtown District',
     description: 'Balanced urban grid with transit, parks, and civic square',
     items: buildStarterDistrict(),
+  },
+  {
+    id: 'civic_campus',
+    name: 'Civic & Medical Hub',
+    description: 'Hospital, school, library, market hall, and emergency services',
+    items: buildCivicCampus(),
   },
   {
     id: 'garden_town',

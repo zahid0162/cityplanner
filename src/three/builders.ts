@@ -664,6 +664,240 @@ export function buildVehicleMesh(mats: CityMaterialLibrary, colorHex: number, is
   return g;
 }
 
+// 19. General Hospital (2x2)
+function buildHospital(mats: CityMaterialLibrary): THREE.Group {
+  const g = new THREE.Group();
+  addContactShadow(g, mats, 3.88);
+  // Courtyard & ambulance driveway plinth
+  addPart(g, new THREE.BoxGeometry(3.78, 0.12, 3.78), mats.paving, 0, 0.06, 0);
+  addPart(g, new THREE.BoxGeometry(1.4, 0.13, 1.1), mats.asphalt, -0.95, 0.068, 1.32, 0, 0, 0, false, true);
+  // Ground podium & ER canopy
+  addPart(g, new THREE.BoxGeometry(3.3, 0.72, 2.35), mats.limestone, 0, 0.48, -0.32);
+  addPart(g, new THREE.BoxGeometry(1.3, 0.12, 1.05), mats.brushedSteel, -0.95, 0.74, 1.24);
+  addPart(g, new THREE.CylinderGeometry(0.05, 0.05, 0.62, 8), mats.brushedSteel, -1.48, 0.42, 1.66);
+  addPart(g, new THREE.CylinderGeometry(0.05, 0.05, 0.62, 8), mats.brushedSteel, -0.42, 0.42, 1.66);
+  // Main clinical wings (T-shaped modern massing)
+  addPart(g, new THREE.BoxGeometry(3.05, 2.2, 1.45), mats.stucco, 0, 1.94, -0.55);
+  addPart(g, new THREE.BoxGeometry(1.45, 2.65, 2.05), mats.stucco, 0.68, 2.16, -0.05);
+  // Glazed patient window bands
+  addPart(g, new THREE.BoxGeometry(2.85, 1.85, 1.5), mats.apartmentWall, 0, 1.92, -0.55);
+  addPart(g, new THREE.BoxGeometry(1.22, 2.28, 2.1), mats.curtainGlass, 0.68, 2.14, -0.05);
+  // Illuminated red medical crosses on facade & canopy
+  addPart(g, new THREE.BoxGeometry(0.56, 0.16, 0.08), mats.medicalRed, -0.82, 2.48, 0.22);
+  addPart(g, new THREE.BoxGeometry(0.16, 0.56, 0.08), mats.medicalRed, -0.82, 2.48, 0.22);
+  addPart(g, new THREE.BoxGeometry(0.32, 0.1, 0.06), mats.medicalRed, -0.95, 0.86, 1.77);
+  addPart(g, new THREE.BoxGeometry(0.1, 0.32, 0.06), mats.medicalRed, -0.95, 0.86, 1.77);
+  // Rooftop Helipad with 'H' marking & corner amber beacons
+  addPart(g, new THREE.CylinderGeometry(0.68, 0.72, 0.1, 20), mats.darkConcrete, 0.68, 3.54, -0.05);
+  addPart(g, new THREE.RingGeometry(0.46, 0.54, 24), mats.helipadYellow, 0.68, 3.595, -0.05, -Math.PI / 2, 0, 0, false, false);
+  addPart(g, new THREE.BoxGeometry(0.08, 0.01, 0.44), mats.helipadYellow, 0.52, 3.595, -0.05, 0, 0, 0, false, false);
+  addPart(g, new THREE.BoxGeometry(0.08, 0.01, 0.44), mats.helipadYellow, 0.84, 3.595, -0.05, 0, 0, 0, false, false);
+  addPart(g, new THREE.BoxGeometry(0.32, 0.01, 0.08), mats.helipadYellow, 0.68, 3.595, -0.05, 0, 0, 0, false, false);
+  for (const [bx, bz] of [
+    [0.14, -0.58],
+    [1.22, -0.58],
+    [0.14, 0.48],
+    [1.22, 0.48],
+  ]) {
+    addPart(g, new THREE.SphereGeometry(0.04, 6, 6), mats.amberBeacon, bx, 3.56, bz, 0, 0, 0, false, false);
+  }
+  // Mechanical penthouse
+  addPart(g, new THREE.BoxGeometry(0.95, 0.38, 0.78), mats.concrete, -0.82, 3.22, -0.55);
+  return g;
+}
+
+// 20. Public School & Court (2x2)
+function buildSchool(mats: CityMaterialLibrary): THREE.Group {
+  const g = new THREE.Group();
+  addContactShadow(g, mats, 3.88);
+  // Campus stone & turf base
+  addPart(g, new THREE.BoxGeometry(3.78, 0.1, 3.78), mats.paving, 0, 0.05, 0);
+  // Main 2-story brick academic building
+  addPart(g, new THREE.BoxGeometry(3.4, 0.16, 1.65), mats.limestone, 0, 0.18, -0.85);
+  addPart(g, new THREE.BoxGeometry(3.26, 1.24, 1.52), mats.brick, 0, 0.88, -0.85);
+  // Limestone cornice & pitched slate roof
+  addPart(g, new THREE.BoxGeometry(3.38, 0.1, 1.62), mats.limestone, 0, 1.54, -0.85);
+  const roofShape = new THREE.Shape();
+  roofShape.moveTo(-0.84, 0);
+  roofShape.lineTo(0.84, 0);
+  roofShape.lineTo(0, 0.56);
+  roofShape.closePath();
+  const roofGeo = new THREE.ExtrudeGeometry(roofShape, {
+    depth: 3.3,
+    bevelEnabled: true,
+    bevelSize: 0.02,
+    bevelThickness: 0.02,
+    bevelSegments: 2,
+  });
+  roofGeo.center();
+  addPart(g, roofGeo, mats.slateRoof, 0, 1.85, -0.85, 0, Math.PI / 2, 0);
+  // Central entrance portico & clock cupola
+  addPart(g, new THREE.BoxGeometry(0.95, 1.32, 0.42), mats.limestone, 0, 0.86, 0.02);
+  addPart(g, new THREE.BoxGeometry(0.48, 0.46, 0.48), mats.stucco, 0, 2.26, -0.85);
+  addPart(g, new THREE.ConeGeometry(0.36, 0.45, 4), mats.copperPatina, 0, 2.71, -0.85, 0, Math.PI / 4, 0);
+  // Tall classroom windows
+  for (const wx of [-1.18, -0.74, 0.74, 1.18]) {
+    addPart(g, new THREE.BoxGeometry(0.28, 0.38, 0.06), mats.windowGlowWarm, wx, 0.58, -0.08);
+    addPart(g, new THREE.BoxGeometry(0.28, 0.38, 0.06), mats.windowGlowWarm, wx, 1.14, -0.08);
+  }
+  // Schoolyard Basketball / Recreation Court
+  addPart(g, new THREE.BoxGeometry(2.15, 0.04, 1.35), mats.courtSurface, -0.58, 0.12, 0.96, 0, 0, 0, false, true);
+  addPart(g, new THREE.BoxGeometry(0.04, 0.008, 1.24), mats.laneMarking, -0.58, 0.144, 0.96, 0, 0, 0, false, false);
+  // Basketball hoops
+  for (const hx of [-1.52, 0.36]) {
+    addPart(g, new THREE.CylinderGeometry(0.025, 0.025, 0.46, 6), mats.darkMetal, hx, 0.35, 0.96);
+    addPart(g, new THREE.BoxGeometry(0.03, 0.18, 0.28), mats.stucco, hx + (hx < 0 ? 0.04 : -0.04), 0.54, 0.96);
+  }
+  // Courtyard flagpole & shade tree
+  addPart(g, new THREE.CylinderGeometry(0.022, 0.032, 1.35, 8), mats.brushedSteel, 0.85, 0.76, 0.45);
+  addPart(g, new THREE.BoxGeometry(0.32, 0.2, 0.02), mats.medicalRed, 1.01, 1.32, 0.45);
+  addPart(g, new THREE.CylinderGeometry(0.07, 0.1, 0.5, 8), mats.bark, 1.28, 0.34, 1.18);
+  addPart(g, new THREE.IcosahedronGeometry(0.38, 1), mats.foliageOak, 1.28, 0.76, 1.18);
+  return g;
+}
+
+// 21. Fire Station (1x1)
+function buildFireStation(mats: CityMaterialLibrary): THREE.Group {
+  const g = new THREE.Group();
+  addContactShadow(g, mats, 1.95);
+  // Concrete apron
+  addPart(g, new THREE.BoxGeometry(1.86, 0.08, 1.86), mats.concrete, 0, 0.04, 0);
+  // Main brick apparatus bay & upper watchroom
+  addPart(g, new THREE.BoxGeometry(1.62, 1.24, 1.26), mats.brick, 0, 0.7, -0.18);
+  addPart(g, new THREE.BoxGeometry(1.68, 0.1, 1.32), mats.limestone, 0, 1.35, -0.18);
+  // Twin rolled garage doors with crimson trim
+  for (const dx of [-0.38, 0.38]) {
+    addPart(g, new THREE.BoxGeometry(0.56, 0.64, 0.08), mats.medicalRed, dx, 0.42, 0.44);
+    addPart(g, new THREE.BoxGeometry(0.46, 0.22, 0.09), mats.windowGlass, dx, 0.54, 0.44);
+  }
+  // Upper crew quarters windows
+  for (const wx of [-0.4, 0, 0.4]) {
+    addPart(g, new THREE.BoxGeometry(0.24, 0.26, 0.06), mats.windowGlowWarm, wx, 1.06, 0.45);
+  }
+  // Brick hose-drying tower + siren beacon
+  addPart(g, new THREE.BoxGeometry(0.46, 2.15, 0.46), mats.brick, -0.54, 1.15, -0.56);
+  addPart(g, new THREE.BoxGeometry(0.52, 0.1, 0.52), mats.limestone, -0.54, 2.26, -0.56);
+  addPart(g, new THREE.CylinderGeometry(0.08, 0.1, 0.14, 10), mats.medicalRed, -0.54, 2.38, -0.56, 0, 0, 0, false, false);
+  return g;
+}
+
+// 22. Police Precinct (1x1)
+function buildPoliceStation(mats: CityMaterialLibrary): THREE.Group {
+  const g = new THREE.Group();
+  addContactShadow(g, mats, 1.95);
+  addPart(g, new THREE.BoxGeometry(1.86, 0.08, 1.86), mats.paving, 0, 0.04, 0);
+  // Stepped limestone civic block
+  addPart(g, new THREE.BoxGeometry(1.56, 1.18, 1.34), mats.limestone, 0, 0.67, -0.1);
+  addPart(g, new THREE.BoxGeometry(1.32, 0.46, 1.12), mats.darkConcrete, 0, 1.48, -0.1);
+  // Blue civic emblem band & entrance canopy
+  addPart(g, new THREE.BoxGeometry(1.62, 0.12, 1.4), mats.patrolBlue, 0, 1.24, -0.1);
+  addPart(g, new THREE.BoxGeometry(0.76, 0.08, 0.42), mats.darkMetal, 0, 0.64, 0.72);
+  addPart(g, new THREE.BoxGeometry(0.58, 0.5, 0.06), mats.windowGlass, 0, 0.36, 0.57);
+  // Flanking illuminated windows
+  for (const wx of [-0.5, 0.5]) {
+    addPart(g, new THREE.BoxGeometry(0.24, 0.36, 0.06), mats.windowGlowWarm, wx, 0.84, 0.57);
+  }
+  // Rooftop communications mast
+  addPart(g, new THREE.CylinderGeometry(0.025, 0.045, 0.9, 8), mats.brushedSteel, 0.42, 2.12, -0.24);
+  addPart(g, new THREE.SphereGeometry(0.055, 8, 8), mats.patrolBlue, 0.42, 2.58, -0.24, 0, 0, 0, false, false);
+  return g;
+}
+
+// 23. Public Library (2x2)
+function buildLibrary(mats: CityMaterialLibrary): THREE.Group {
+  const g = new THREE.Group();
+  addContactShadow(g, mats, 3.85);
+  // Stepped reading amphitheater plaza
+  addPart(g, new THREE.BoxGeometry(3.75, 0.12, 3.75), mats.paving, 0, 0.06, 0);
+  addPart(g, new THREE.BoxGeometry(2.6, 0.14, 0.9), mats.limestone, 0, 0.18, 1.15);
+  addPart(g, new THREE.BoxGeometry(2.2, 0.14, 0.5), mats.limestone, 0, 0.32, 0.95);
+  // Ground glass reading atrium
+  addPart(g, new THREE.BoxGeometry(2.75, 0.92, 1.85), mats.curtainGlass, 0, 0.58, -0.35);
+  // Cantilevered upper timber-and-glass hall
+  addPart(g, new THREE.BoxGeometry(3.35, 0.96, 2.35), mats.stucco, 0, 1.52, -0.15);
+  addPart(g, new THREE.BoxGeometry(3.42, 0.14, 2.42), mats.timber, 0, 1.06, -0.15);
+  // Vertical architectural brise-soleil timber louvers along front
+  for (let i = -5; i <= 5; i++) {
+    addPart(g, new THREE.BoxGeometry(0.06, 0.86, 0.14), mats.timber, i * 0.28, 1.52, 1.04);
+  }
+  addPart(g, new THREE.BoxGeometry(3.12, 0.72, 0.08), mats.windowGlowWarm, 0, 1.52, 0.99);
+  // Green sedum roof garden & skylight
+  addPart(g, new THREE.BoxGeometry(3.15, 0.08, 2.15), mats.foliageOak, 0, 2.04, -0.15);
+  addPart(g, new THREE.BoxGeometry(1.15, 0.24, 0.85), mats.windowGlass, 0, 2.16, -0.15);
+  return g;
+}
+
+// 24. Boutique Hotel (1x1)
+function buildHotel(mats: CityMaterialLibrary): THREE.Group {
+  const g = new THREE.Group();
+  addContactShadow(g, mats, 1.98);
+  addPart(g, new THREE.BoxGeometry(1.82, 0.1, 1.82), mats.paving, 0, 0.05, 0);
+  // Art-deco limestone base & setback tower
+  addPart(g, new THREE.BoxGeometry(1.56, 0.66, 1.52), mats.darkConcrete, 0, 0.43, -0.05);
+  addPart(g, new THREE.BoxGeometry(1.42, 2.55, 1.38), mats.limestone, 0, 2.02, -0.05);
+  addPart(g, new THREE.BoxGeometry(1.06, 0.85, 1.06), mats.limestone, 0, 3.72, -0.05);
+  // Vertical brass deco pilasters & illuminated window bands
+  for (const px of [-0.54, -0.18, 0.18, 0.54]) {
+    addPart(g, new THREE.BoxGeometry(0.06, 2.6, 1.42), mats.brassGold, px, 2.02, -0.05);
+  }
+  for (const wx of [-0.36, 0, 0.36]) {
+    addPart(g, new THREE.BoxGeometry(0.2, 2.35, 1.4), mats.windowGlowWarm, wx, 2.02, -0.05);
+  }
+  // Illuminated marquee entrance canopy & red carpet strip
+  addPart(g, new THREE.BoxGeometry(0.74, 0.12, 0.44), mats.brassGold, 0, 0.72, 0.82);
+  addPart(g, new THREE.BoxGeometry(0.42, 0.02, 0.48), mats.medicalRed, 0, 0.11, 0.78, 0, 0, 0, false, true);
+  // Rooftop brass crown spire
+  addPart(g, new THREE.BoxGeometry(1.12, 0.1, 1.12), mats.brassGold, 0, 4.18, -0.05);
+  addPart(g, new THREE.CylinderGeometry(0.025, 0.06, 0.75, 8), mats.brassGold, 0, 4.6, -0.05);
+  return g;
+}
+
+// 25. Market Hall (2x2)
+function buildMarketHall(mats: CityMaterialLibrary): THREE.Group {
+  const g = new THREE.Group();
+  addContactShadow(g, mats, 3.85);
+  addPart(g, new THREE.BoxGeometry(3.76, 0.1, 3.76), mats.paving, 0, 0.05, 0);
+  // Brick side arcades
+  addPart(g, new THREE.BoxGeometry(3.2, 0.92, 0.35), mats.brick, 0, 0.56, -1.15);
+  addPart(g, new THREE.BoxGeometry(3.2, 0.92, 0.35), mats.brick, 0, 0.56, 0.55);
+  // Vaulted timber-and-glass greenhouse roof
+  addPart(
+    g,
+    new THREE.CylinderGeometry(1.05, 1.05, 3.25, 16, 1, true, 0, Math.PI),
+    mats.windowGlass,
+    0,
+    0.96,
+    -0.3,
+    Math.PI / 2,
+    Math.PI / 2,
+    0
+  );
+  // Steel structural arch ribs
+  for (const rx of [-1.52, -0.76, 0, 0.76, 1.52]) {
+    addPart(
+      g,
+      new THREE.TorusGeometry(1.06, 0.04, 8, 18, Math.PI),
+      mats.darkMetal,
+      rx,
+      0.96,
+      -0.3,
+      0,
+      Math.PI / 2,
+      0
+    );
+  }
+  // Glowing interior market floor
+  addPart(g, new THREE.BoxGeometry(3.0, 0.74, 1.45), mats.windowGlowWarm, 0, 0.47, -0.3);
+  // Outdoor colorful market stalls along front plaza
+  for (const sx of [-1.1, 0, 1.1]) {
+    addPart(g, new THREE.BoxGeometry(0.76, 0.26, 0.46), mats.timber, sx, 0.23, 1.24);
+    addPart(g, new THREE.BoxGeometry(0.84, 0.06, 0.54), mats.awning, sx, 0.62, 1.24, 0.2, 0, 0);
+    addPart(g, new THREE.CylinderGeometry(0.02, 0.02, 0.52, 6), mats.darkMetal, sx - 0.34, 0.36, 1.04);
+    addPart(g, new THREE.CylinderGeometry(0.02, 0.02, 0.52, 6), mats.darkMetal, sx + 0.34, 0.36, 1.04);
+  }
+  return g;
+}
+
 export function buildCatalogMesh(
   typeId: string,
   mats: CityMaterialLibrary,
@@ -682,6 +916,20 @@ export function buildCatalogMesh(
       return buildCivicHall(mats);
     case 'bld_tech':
       return buildSolarCampus(mats);
+    case 'bld_hospital':
+      return buildHospital(mats);
+    case 'bld_school':
+      return buildSchool(mats);
+    case 'bld_firestation':
+      return buildFireStation(mats);
+    case 'bld_police':
+      return buildPoliceStation(mats);
+    case 'bld_library':
+      return buildLibrary(mats);
+    case 'bld_hotel':
+      return buildHotel(mats);
+    case 'bld_market':
+      return buildMarketHall(mats);
     case 'nat_oak':
       return buildOakTree(mats);
     case 'nat_pine':

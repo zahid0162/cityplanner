@@ -33,6 +33,12 @@ export interface CityMaterialLibrary {
   clockDial: THREE.MeshStandardMaterial;
   water: THREE.MeshPhysicalMaterial;
   contactShadow: THREE.MeshBasicMaterial;
+  medicalRed: THREE.MeshStandardMaterial;
+  patrolBlue: THREE.MeshStandardMaterial;
+  amberBeacon: THREE.MeshStandardMaterial;
+  helipadYellow: THREE.MeshStandardMaterial;
+  courtSurface: THREE.MeshStandardMaterial;
+  brassGold: THREE.MeshPhysicalMaterial;
   setNightFactor: (factor: number) => void;
   dispose: () => void;
 }
@@ -230,6 +236,64 @@ export function createMaterialLibrary(
     })
   );
 
+  const medicalRed = track(
+    new THREE.MeshStandardMaterial({
+      color: 0xdc2626,
+      emissive: new THREE.Color(0xef4444),
+      emissiveIntensity: 0.15,
+      roughness: 0.35,
+      metalness: 0.1,
+    })
+  );
+
+  const patrolBlue = track(
+    new THREE.MeshStandardMaterial({
+      color: 0x1d4ed8,
+      emissive: new THREE.Color(0x3b82f6),
+      emissiveIntensity: 0.15,
+      roughness: 0.32,
+      metalness: 0.15,
+    })
+  );
+
+  const amberBeacon = track(
+    new THREE.MeshStandardMaterial({
+      color: 0xf59e0b,
+      emissive: new THREE.Color(0xfbbf24),
+      emissiveIntensity: 0.25,
+      roughness: 0.28,
+      metalness: 0.15,
+    })
+  );
+
+  const helipadYellow = track(
+    new THREE.MeshStandardMaterial({
+      color: 0xfacc15,
+      roughness: 0.72,
+      metalness: 0.05,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+      polygonOffsetUnits: -1,
+    })
+  );
+
+  const courtSurface = track(
+    new THREE.MeshStandardMaterial({
+      color: 0x3b7a8c,
+      roughness: 0.86,
+      metalness: 0.02,
+    })
+  );
+
+  const brassGold = track(
+    new THREE.MeshPhysicalMaterial({
+      color: 0xd4a853,
+      roughness: 0.22,
+      metalness: 0.88,
+      clearcoat: 0.35,
+    })
+  );
+
   return {
     limestone,
     concrete,
@@ -262,12 +326,21 @@ export function createMaterialLibrary(
     clockDial,
     water,
     contactShadow,
+    medicalRed,
+    patrolBlue,
+    amberBeacon,
+    helipadYellow,
+    courtSurface,
+    brassGold,
     setNightFactor: (factor: number) => {
       curtainGlass.emissiveIntensity = factor * 1.15;
       apartmentWall.emissiveIntensity = factor * 1.1;
       windowGlowWarm.emissiveIntensity = factor * 1.05;
       streetLampBulb.emissiveIntensity = 0.2 + factor * 1.9;
       clockDial.emissiveIntensity = 0.05 + factor * 0.75;
+      medicalRed.emissiveIntensity = 0.15 + factor * 1.15;
+      patrolBlue.emissiveIntensity = 0.15 + factor * 1.15;
+      amberBeacon.emissiveIntensity = 0.25 + factor * 1.25;
     },
     dispose: () => {
       allMaterials.forEach((m) => m.dispose());

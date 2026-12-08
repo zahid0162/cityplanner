@@ -77,6 +77,80 @@ export const ComponentIcon: React.FC<Props> = ({ typeId, className = 'w-10 h-10'
           <rect x="14" y="26" width="20" height="8" rx="1" fill="#38BDF8" stroke="#334155" strokeWidth="1.2" />
         </svg>
       );
+    case 'bld_hospital':
+      return (
+        <svg viewBox="0 0 48 48" className={className} fill="none">
+          <rect x="9" y="12" width="30" height="27" rx="1.5" fill="#F8FAFC" stroke="#334155" strokeWidth="1.6" />
+          <rect x="14" y="8" width="20" height="5" rx="1" fill="#CBD5E1" stroke="#334155" strokeWidth="1.3" />
+          <path d="M24 16V26M19 21H29" stroke="#DC2626" strokeWidth="3.2" strokeLinecap="round" />
+          <rect x="13" y="30" width="6" height="9" fill="#475569" />
+          <rect x="29" y="30" width="6" height="9" fill="#475569" />
+          <rect x="21" y="31" width="6" height="8" fill="#93C5FD" stroke="#334155" strokeWidth="1.2" />
+        </svg>
+      );
+    case 'bld_school':
+      return (
+        <svg viewBox="0 0 48 48" className={className} fill="none">
+          <rect x="8" y="21" width="32" height="17" rx="1" fill="#C45D47" stroke="#334155" strokeWidth="1.5" />
+          <path d="M6 21L24 12L42 21H6Z" fill="#3B4554" stroke="#1E293B" strokeWidth="1.4" />
+          <rect x="21" y="7" width="6" height="6" fill="#E2E8F0" stroke="#334155" strokeWidth="1.2" />
+          <rect x="19" y="25" width="10" height="13" fill="#E6E0D4" stroke="#334155" strokeWidth="1.3" />
+          <rect x="12" y="25" width="4" height="5" fill="#93C5FD" />
+          <rect x="32" y="25" width="4" height="5" fill="#93C5FD" />
+        </svg>
+      );
+    case 'bld_firestation':
+      return (
+        <svg viewBox="0 0 48 48" className={className} fill="none">
+          <rect x="10" y="10" width="8" height="29" fill="#B95A46" stroke="#334155" strokeWidth="1.4" />
+          <rect x="18" y="18" width="20" height="21" fill="#C45D47" stroke="#334155" strokeWidth="1.5" />
+          <circle cx="14" cy="14" r="2" fill="#EF4444" />
+          <rect x="21" y="27" width="6" height="12" rx="0.8" fill="#DC2626" stroke="#1E293B" strokeWidth="1.2" />
+          <rect x="29" y="27" width="6" height="12" rx="0.8" fill="#DC2626" stroke="#1E293B" strokeWidth="1.2" />
+          <rect x="21" y="21" width="14" height="4" fill="#93C5FD" />
+        </svg>
+      );
+    case 'bld_police':
+      return (
+        <svg viewBox="0 0 48 48" className={className} fill="none">
+          <rect x="10" y="16" width="28" height="23" rx="1.5" fill="#E6E0D4" stroke="#334155" strokeWidth="1.5" />
+          <rect x="10" y="19" width="28" height="4" fill="#1D4ED8" />
+          <line x1="31" y1="8" x2="31" y2="16" stroke="#334155" strokeWidth="1.8" />
+          <circle cx="31" cy="8" r="2" fill="#3B82F6" />
+          <rect x="19" y="29" width="10" height="10" fill="#60A5FA" stroke="#1E3A8A" strokeWidth="1.2" />
+          <rect x="13" y="26" width="4" height="5" fill="#475569" />
+          <rect x="31" y="26" width="4" height="5" fill="#475569" />
+        </svg>
+      );
+    case 'bld_library':
+      return (
+        <svg viewBox="0 0 48 48" className={className} fill="none">
+          <rect x="12" y="26" width="24" height="12" fill="#60A5FA" stroke="#1E3A8A" strokeWidth="1.4" />
+          <rect x="7" y="14" width="34" height="12" rx="1" fill="#F1EBE0" stroke="#334155" strokeWidth="1.5" />
+          <rect x="7" y="12" width="34" height="3" fill="#4D8F4F" />
+          <path d="M13 15V25M19 15V25M25 15V25M31 15V25M37 15V25" stroke="#9B6B43" strokeWidth="1.8" />
+          <rect x="10" y="37" width="28" height="3" fill="#CBD5E1" />
+        </svg>
+      );
+    case 'bld_hotel':
+      return (
+        <svg viewBox="0 0 48 48" className={className} fill="none">
+          <line x1="24" y1="5" x2="24" y2="11" stroke="#D4A853" strokeWidth="2" />
+          <rect x="17" y="11" width="14" height="7" fill="#E6E0D4" stroke="#334155" strokeWidth="1.4" />
+          <rect x="13" y="18" width="22" height="21" fill="#E6E0D4" stroke="#334155" strokeWidth="1.5" />
+          <path d="M18 18V36M24 18V36M30 18V36" stroke="#D4A853" strokeWidth="2" />
+          <rect x="18" y="34" width="12" height="5" fill="#DC2626" />
+        </svg>
+      );
+    case 'bld_market':
+      return (
+        <svg viewBox="0 0 48 48" className={className} fill="none">
+          <path d="M9 24C9 14 39 14 39 24" fill="#93C5FD" stroke="#334155" strokeWidth="1.6" />
+          <rect x="9" y="24" width="30" height="10" fill="#B95A46" stroke="#334155" strokeWidth="1.5" />
+          <rect x="11" y="33" width="11" height="5" fill="#D97706" stroke="#334155" strokeWidth="1.2" />
+          <rect x="26" y="33" width="11" height="5" fill="#16A34A" stroke="#334155" strokeWidth="1.2" />
+        </svg>
+      );
     case 'road_street':
       return (
         <svg viewBox="0 0 48 48" className={className} fill="none">
