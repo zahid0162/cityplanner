@@ -1,0 +1,6 @@
+{
+  "name": "TerraGrid 3D City Planner",
+  "description": "An interactive 3D architectural city planner with drag-and-drop buildings, auto-connecting roads, trees, parks, and live traffic.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
